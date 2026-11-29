@@ -1,0 +1,246 @@
+{
+  "voices": [
+    {
+      "name": "Asking",
+      "focus": "大势与合力"
+    },
+    {
+      "name": "92科比",
+      "focus": "情绪周期"
+    },
+    {
+      "name": "炒股养家",
+      "focus": "情绪总框架"
+    },
+    {
+      "name": "赵老哥",
+      "focus": "龙头连板"
+    },
+    {
+      "name": "陈小群",
+      "focus": "总龙头/弱转强"
+    },
+    {
+      "name": "著名刺客",
+      "focus": "共赢板/主流龙头"
+    },
+    {
+      "name": "涅盘重升",
+      "focus": "情绪与指数四象限"
+    },
+    {
+      "name": "章盟主",
+      "focus": "容量趋势"
+    },
+    {
+      "name": "小鳄鱼",
+      "focus": "强势股反包"
+    },
+    {
+      "name": "方新侠",
+      "focus": "容量与持续性"
+    },
+    {
+      "name": "作手新一",
+      "focus": "量价与突破"
+    }
+  ],
+  "jury": [
+    {
+      "id": "a-buffett",
+      "name": "巴菲特",
+      "group": "A",
+      "groupName": "价值与安全边际",
+      "focus": "护城河与所有者盈余"
+    },
+    {
+      "id": "a-graham",
+      "name": "格雷厄姆",
+      "group": "A",
+      "groupName": "价值与安全边际",
+      "focus": "安全边际与清算价值"
+    },
+    {
+      "id": "a-klarman",
+      "name": "卡拉曼",
+      "group": "A",
+      "groupName": "价值与安全边际",
+      "focus": "绝对风险厌恶"
+    },
+    {
+      "id": "a-munger",
+      "name": "芒格",
+      "group": "A",
+      "groupName": "价值与安全边际",
+      "focus": "好生意公道价"
+    },
+    {
+      "id": "b-lynch",
+      "name": "彼得·林奇",
+      "group": "B",
+      "groupName": "成长与创新",
+      "focus": "PEG 与六类公司"
+    },
+    {
+      "id": "b-oneill",
+      "name": "欧奈尔",
+      "group": "B",
+      "groupName": "成长与创新",
+      "focus": "CANSLIM"
+    },
+    {
+      "id": "b-thiel",
+      "name": "Peter Thiel",
+      "group": "B",
+      "groupName": "成长与创新",
+      "focus": "垄断与零到一"
+    },
+    {
+      "id": "b-wood",
+      "name": "木头姐",
+      "group": "B",
+      "groupName": "成长与创新",
+      "focus": "颠覆式创新"
+    },
+    {
+      "id": "c-burry",
+      "name": "Michael Burry",
+      "group": "C",
+      "groupName": "周期与逆向",
+      "focus": "逆向深度价值与泡沫嗅探"
+    },
+    {
+      "id": "c-chanos",
+      "name": "Jim Chanos",
+      "group": "C",
+      "groupName": "周期与逆向",
+      "focus": "做空视角的会计侦探"
+    },
+    {
+      "id": "c-dalio",
+      "name": "达里奥",
+      "group": "C",
+      "groupName": "周期与逆向",
+      "focus": "周期与债务"
+    },
+    {
+      "id": "c-marks",
+      "name": "霍华德·马克斯",
+      "group": "C",
+      "groupName": "周期与逆向",
+      "focus": "周期摆钟与第二层思维"
+    },
+    {
+      "id": "d-darvas",
+      "name": "达瓦斯",
+      "group": "D",
+      "groupName": "趋势与技术",
+      "focus": "箱体理论"
+    },
+    {
+      "id": "d-minervini",
+      "name": "米内尔维尼",
+      "group": "D",
+      "groupName": "趋势与技术",
+      "focus": "SEPA 趋势模板"
+    },
+    {
+      "id": "e-dengxiaofeng",
+      "name": "邓晓峰",
+      "group": "E",
+      "groupName": "中国基本面",
+      "focus": "产业链景气推演"
+    },
+    {
+      "id": "e-duan",
+      "name": "段永平",
+      "group": "E",
+      "groupName": "中国基本面",
+      "focus": "本分与生意模式"
+    },
+    {
+      "id": "e-fengliu",
+      "name": "冯柳",
+      "group": "E",
+      "groupName": "中国基本面",
+      "focus": "弱者体系逆向"
+    },
+    {
+      "id": "e-zhangkun",
+      "name": "张坤",
+      "group": "E",
+      "groupName": "中国基本面",
+      "focus": "高 ROE 白马长持"
+    },
+    {
+      "id": "e-zhanglei",
+      "name": "张磊",
+      "group": "E",
+      "groupName": "中国基本面",
+      "focus": "长期主义与生意护城河"
+    },
+    {
+      "id": "f-fangxinxia",
+      "name": "方新侠",
+      "group": "F",
+      "groupName": "短线与资金",
+      "focus": "大容量趋势股锁仓"
+    },
+    {
+      "id": "f-xiaoeyu",
+      "name": "小鳄鱼",
+      "group": "F",
+      "groupName": "短线与资金",
+      "focus": "强势股反包与波段"
+    },
+    {
+      "id": "f-zuoshouxinyi",
+      "name": "作手新一",
+      "group": "F",
+      "groupName": "短线与资金",
+      "focus": "席位型短线快手"
+    },
+    {
+      "id": "g-asness",
+      "name": "Cliff Asness",
+      "group": "G",
+      "groupName": "量化与赔率",
+      "focus": "因子合成"
+    },
+    {
+      "id": "g-thorp",
+      "name": "爱德华·索普",
+      "group": "G",
+      "groupName": "量化与赔率",
+      "focus": "凯利公式与赔率"
+    },
+    {
+      "id": "h-altman",
+      "name": "Sam Altman",
+      "group": "H",
+      "groupName": "科技与产业",
+      "focus": "指数渗透率拐点猎人"
+    },
+    {
+      "id": "h-jensen",
+      "name": "黄仁勋",
+      "group": "H",
+      "groupName": "科技与产业",
+      "focus": "算力生态卡位者"
+    },
+    {
+      "id": "h-musk",
+      "name": "马斯克",
+      "group": "H",
+      "groupName": "科技与产业",
+      "focus": "第一性原理成本曲线"
+    },
+    {
+      "id": "i-serenity",
+      "name": "Serenity",
+      "group": "I",
+      "groupName": "供应链卡位",
+      "focus": "供应链卡脖子猎手"
+    }
+  ]
+}

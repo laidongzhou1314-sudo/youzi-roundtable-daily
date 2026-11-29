@@ -13,7 +13,7 @@ def main():
     if not payload.get('ok'):
         raise RuntimeError('No completed Codex report; existing report preserved')
     result = payload['result']
-    if len(result.get('voices', [])) != 11 or not result.get('tradeDate'):
+    if len(result.get('voices', [])) != 11 or len(result.get('jury', [])) != 28 or not result.get('tradeDate'):
         raise RuntimeError('Incomplete report; existing report preserved')
     stamp = result['tradeDate'].replace('-', '')
     date = f'{stamp[:4]}-{stamp[4:6]}-{stamp[6:8]}'
@@ -28,7 +28,8 @@ def main():
         stats = previous.get('stats', []) if previous.get('tradeDate') == date else []
     report = {
         'tradeDate': date, 'generatedAt': result['generatedAt'],
-        'marketPhase': 'Codex圆桌 · 已生成', 'headline': '最近交易日复盘 · 11种交易视角',
+        'marketPhase': 'Codex圆桌 · 已生成', 'headline': '11位游资与28位评委全员复盘',
+        'jury': result['jury'], 'monitor': result.get('monitor'), 'breadth': result.get('breadth'),
         'summary': result['intro'], 'stats': stats,
         'voices': [{'name': v['name'], 'role': '交易框架模拟', 'stance': '模拟',
                     'thesis': v['view'], 'evidence': v['reason'], 'invalidation': v['risk']}
@@ -41,7 +42,9 @@ def main():
     }
     latest_file.write_text(json.dumps(report, ensure_ascii=False, indent=2), 'utf-8')
     (ROOT / 'data/roundtable.json').write_text(json.dumps(result, ensure_ascii=False, indent=2), 'utf-8')
-    print(f'Published Codex snapshot: {date}, 11 voices')
+    if result.get('monitor'):
+        (ROOT / 'data/monitor.json').write_text(json.dumps(result['monitor'], ensure_ascii=False, indent=2), 'utf-8')
+    print(f'Published Codex snapshot: {date}, 11 voices + 28 jurors')
 
 
 if __name__ == '__main__':
