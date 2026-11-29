@@ -5,15 +5,16 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0b1020">
   <title>盯盘复盘模式 · 游资圆桌</title>
-  <link rel="stylesheet" href="app.css?v=20261129-monitor1">
-  <script src="page.js?v=20261129-monitor1" defer></script>
-  <script src="monitor.js?v=20261129-monitor1" defer></script>
-  <script src="chat.js?v=20261129-monitor1" defer></script>
+  <link rel="stylesheet" href="app.css?v=20261129-report1">
+  <script src="page.js?v=20261129-report1" defer></script>
+  <script src="monitor.js?v=20261129-report1" defer></script>
+  <script src="chat.js?v=20261129-report1" defer></script>
 </head>
 <body data-page="review">
   <header class="top"><a class="logo" href="./" aria-label="返回游资发言首页">圆</a><div class="brand"><b>盯盘复盘模式</b><small>游资圆桌 · 无需登录</small></div><div class="date" id="date">载入中</div></header>
   <main>
     <section class="hero compact"><div class="kicker" id="phase">最近交易日复盘</div><h1 id="headline">盯盘复盘模式</h1><p class="summary" id="summary">盘中核验条件，盘后复盘结果</p><div class="stats" id="stats"></div><div class="meta" id="meta">正在载入最新资料</div></section>
+    <section class="report-entry"><div><b>完整复盘报告</b><p>保留历史原稿，与最新圆桌分析分开查看</p></div><a href="reports/market-20261127.html">阅读报告</a></section>
     <section id="review"><div class="section-head"><h2>两套并行预案</h2><span id="reviewStamp">正在载入</span></div><div class="mode-switch" role="group" aria-label="选择核验模式"><button type="button" data-mode="live" aria-pressed="false">盘中盯盘</button><button type="button" data-mode="close" aria-pressed="true">盘后复盘</button></div><p class="mode-note" id="modeNote"></p>
       <section class="review-panel"><h3>预案一 · 竞价与开盘确认</h3><p>先核验市场环境、主线候选和前排反馈，再检查竞价强度、开盘承接与失效条件。没有真实竞价与成交路径时保持待确认。</p></section>
       <section class="review-panel monitor-panel"><div class="section-head"><h3>预案二 · 热门股持续观察</h3><button id="monitorToggle" type="button" aria-pressed="true">暂停刷新</button></div><p id="monitorStatus" role="status">正在载入观察池…</p><p class="source-note" id="monitorStamp"></p><p class="source-note" id="monitorCoverage"></p><div class="monitor-filters" role="group" aria-label="观察池分类"><button data-monitor-filter="all" aria-pressed="true">全部</button><button data-monitor-filter="冲板" aria-pressed="false">冲板观察</button><button data-monitor-filter="水下" aria-pressed="false">水下修复</button><button data-monitor-filter="active" aria-pressed="false">条件触发</button></div><div id="monitorRows"></div><details class="rule-details"><summary>查看观察规则与失效条件</summary><div id="monitorRules"></div><p>大额成交加速仅指快照区间成交额放大。逐笔大单、封单和委托队列尚未接入，不能确认“大单点火”。条件未经回测，不代表买点或涨停概率。</p><p>数据来自<a href="https://akshare.akfamily.xyz/data/stock/stock.html" target="_blank" rel="noopener">AKShare公开数据</a>、腾讯快照主源与东方财富备用；可能延迟或缺失。</p></details><h3 class="subheading">本日条件触发记录</h3><div id="monitorEvents"></div></section>

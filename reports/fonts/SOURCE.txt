@@ -1,0 +1,1 @@
+Web subset derived from LXGW WenKai Screen v1.522, https://github.com/lxgw/LxgwWenKai-Screen . Original copyright retained; licensed under SIL OFL 1.1 (OFL.txt). Subset and converted to WOFF2 for this archived report, renamed Roundtable Report Subset. Original source file unchanged.
