@@ -3,18 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#0b1020">
+  <meta name="theme-color" content="#ededed">
   <title>游资发言 · 游资圆桌</title>
-  <link rel="stylesheet" href="app.css?v=20261129-report1">
-  <script src="page.js?v=20261129-report1" defer></script>
-  <script src="chat.js?v=20261129-report1" defer></script>
+  <link rel="stylesheet" href="app.css?v=20261129-wechat1">
+  <script src="chat-view.js?v=20261129-wechat1" defer></script>
+  <script src="page.js?v=20261129-wechat1" defer></script>
+  <script src="chat.js?v=20261129-wechat1" defer></script>
 </head>
 <body data-page="voices">
-  <header class="top"><a class="logo" href="./" aria-label="返回游资发言首页">圆</a><div class="brand"><b>游资发言</b><small>游资圆桌 · 无需登录</small></div><div class="date" id="date">载入中</div></header>
+  <header class="top"><a class="logo" href="./" aria-label="返回游资发言首页">圆</a><div class="brand"><b>游资圆桌群</b><small>游资发言 · 框架模拟</small></div><div class="date" id="date">载入中</div></header>
   <main>
-    <section class="hero"><div class="kicker" id="phase">最近交易日复盘</div><h1 id="headline">游资发言</h1><p class="summary" id="summary">11位角色，逐一表达判断</p><div class="stats" id="stats"></div><div class="meta" id="meta">正在载入最新资料</div></section>
-    <section class="report-entry"><div><b>完整复盘报告</b><p>2026-11-27 历史原稿 · 原生成时间 11月29日13:45</p></div><a href="reports/market-20261127.html">阅读报告</a></section>
-    <section id="voices"><div class="section-head"><h2>11位游资逐一发言</h2><span id="counts">正在载入</span></div><p class="mode-note">短线组保留科比、养家等11位；下方另有28位评审和8个补充框架。均按学习档案模拟，不是本人发言。“九儿”当前未收录，不代编观点。</p><div class="list" id="voiceList"></div></section>
+    <section class="hero"><div class="kicker" id="phase">最近交易日复盘</div><h1 id="headline">游资发言</h1><details class="announcement"><summary>查看群公告与本轮资料</summary><p class="summary" id="summary">11位角色，逐一表达判断</p><div class="meta" id="meta">正在载入最新资料</div></details><div class="stats" id="stats"></div></section>
+    <section class="report-entry"><div><b>完整复盘报告</b><p>11月27日 · 历史复盘原稿</p></div><a href="reports/market-20261127.html">阅读报告</a></section>
+    <section id="voices"><div class="section-head"><h2>11位游资逐一发言</h2><span id="counts">正在载入</span></div><p class="mode-note">群内观点均为框架模拟，非本人发言。</p><div class="list" id="voiceList"></div></section>
     <section id="jury"><div class="section-head"><h2>28位评审全员发言</h2><span id="juryCount">正在载入</span></div><label class="filter-label" for="juryGroup">按流派查看</label><select id="juryGroup"><option value="all">全部28位</option><option value="A">A 价值与安全边际</option><option value="B">B 成长与创新</option><option value="C">C 周期与逆向</option><option value="D">D 趋势与技术</option><option value="E">E 中国基本面</option><option value="F">F 短线与资金</option><option value="G">G 量化与赔率</option><option value="H">H 科技与产业</option><option value="I">I 供应链卡位</option></select><p class="mode-note">每人单独说明判断、依据与改变判断的条件。资料不适配时明确待证或不适配，不硬凑分数。与短线组同名的角色按本组档案另行评述。</p><div class="list" id="juryList"></div></section>
     <section id="extras"><div class="section-head"><h2>补充框架逐一发言</h2><span id="extraCount">正在载入</span></div><p class="mode-note">索罗斯、利弗莫尔、Dan Zanger、B.N.F、CIS、西蒙斯、缠论与徐翔案风控。缠论为技术框架，风控为案例警示。</p><div class="list" id="extraList"></div></section>
     <section id="answer" class="answer hide"><div class="answer-head"><b>我的圆桌对话</b><button id="clearChat" type="button">新对话</button><div class="answer-note">角色观点为交易框架模拟。对话保存在当前浏览器，切换页面可继续追问。</div></div><div id="chatMessages"></div></section>

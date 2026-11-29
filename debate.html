@@ -3,16 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#0b1020">
+  <meta name="theme-color" content="#ededed">
   <title>辩论会 · 游资圆桌</title>
-  <link rel="stylesheet" href="app.css?v=20261129-report1">
-  <script src="page.js?v=20261129-report1" defer></script>
-  <script src="chat.js?v=20261129-report1" defer></script>
+  <link rel="stylesheet" href="app.css?v=20261129-wechat1">
+  <script src="chat-view.js?v=20261129-wechat1" defer></script>
+  <script src="page.js?v=20261129-wechat1" defer></script>
+  <script src="chat.js?v=20261129-wechat1" defer></script>
 </head>
 <body data-page="debate">
-  <header class="top"><a class="logo" href="./" aria-label="返回游资发言首页">圆</a><div class="brand"><b>辩论会</b><small>游资圆桌 · 无需登录</small></div><div class="date" id="date">载入中</div></header>
+  <header class="top"><a class="logo" href="./" aria-label="返回游资发言首页">圆</a><div class="brand"><b>游资圆桌群</b><small>辩论会 · 框架模拟</small></div><div class="date" id="date">载入中</div></header>
   <main>
-    <section class="hero compact"><div class="kicker" id="phase">最近交易日复盘</div><h1 id="headline">辩论会</h1><p class="summary" id="summary">围绕三个辩题，保留真实分歧</p><div class="meta" id="meta">正在载入最新资料</div></section>
+    <section class="hero compact"><div class="kicker" id="phase">最近交易日复盘</div><h1 id="headline">辩论会</h1><details class="announcement"><summary>查看群公告与本轮资料</summary><p class="summary" id="summary">围绕三个辩题，保留真实分歧</p><div class="meta" id="meta">正在载入最新资料</div></details></section>
     <section id="debate"><div class="section-head"><h2>辩论会</h2><span id="debateStamp">正在载入</span></div><div id="debateList"></div></section>
     <section id="answer" class="answer hide"><div class="answer-head"><b>我的圆桌对话</b><button id="clearChat" type="button">新对话</button><div class="answer-note">角色观点为交易框架模拟。对话保存在当前浏览器，切换页面可继续追问。</div></div><div id="chatMessages"></div></section>
   </main>

@@ -3,17 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#0b1020">
+  <meta name="theme-color" content="#ededed">
   <title>盯盘复盘模式 · 游资圆桌</title>
-  <link rel="stylesheet" href="app.css?v=20261129-report1">
-  <script src="page.js?v=20261129-report1" defer></script>
-  <script src="monitor.js?v=20261129-report1" defer></script>
-  <script src="chat.js?v=20261129-report1" defer></script>
+  <link rel="stylesheet" href="app.css?v=20261129-wechat1">
+  <script src="chat-view.js?v=20261129-wechat1" defer></script>
+  <script src="page.js?v=20261129-wechat1" defer></script>
+  <script src="monitor.js?v=20261129-wechat1" defer></script>
+  <script src="chat.js?v=20261129-wechat1" defer></script>
 </head>
 <body data-page="review">
-  <header class="top"><a class="logo" href="./" aria-label="返回游资发言首页">圆</a><div class="brand"><b>盯盘复盘模式</b><small>游资圆桌 · 无需登录</small></div><div class="date" id="date">载入中</div></header>
+  <header class="top"><a class="logo" href="./" aria-label="返回游资发言首页">圆</a><div class="brand"><b>游资圆桌群</b><small>盯盘复盘 · 框架模拟</small></div><div class="date" id="date">载入中</div></header>
   <main>
-    <section class="hero compact"><div class="kicker" id="phase">最近交易日复盘</div><h1 id="headline">盯盘复盘模式</h1><p class="summary" id="summary">盘中核验条件，盘后复盘结果</p><div class="stats" id="stats"></div><div class="meta" id="meta">正在载入最新资料</div></section>
+    <section class="hero compact"><div class="kicker" id="phase">最近交易日复盘</div><h1 id="headline">盯盘复盘模式</h1><details class="announcement"><summary>查看群公告与本轮资料</summary><p class="summary" id="summary">盘中核验条件，盘后复盘结果</p><div class="meta" id="meta">正在载入最新资料</div></details><div class="stats" id="stats"></div></section>
     <section class="report-entry"><div><b>完整复盘报告</b><p>保留历史原稿，与最新圆桌分析分开查看</p></div><a href="reports/market-20261127.html">阅读报告</a></section>
     <section id="review"><div class="section-head"><h2>两套并行预案</h2><span id="reviewStamp">正在载入</span></div><div class="mode-switch" role="group" aria-label="选择核验模式"><button type="button" data-mode="live" aria-pressed="false">盘中盯盘</button><button type="button" data-mode="close" aria-pressed="true">盘后复盘</button></div><p class="mode-note" id="modeNote"></p>
       <section class="review-panel"><h3>预案一 · 竞价与开盘确认</h3><p>先核验市场环境、主线候选和前排反馈，再检查竞价强度、开盘承接与失效条件。没有真实竞价与成交路径时保持待确认。</p></section>
