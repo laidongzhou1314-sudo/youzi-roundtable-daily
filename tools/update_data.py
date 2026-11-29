@@ -10,6 +10,8 @@ OUT = ROOT / "data" / "latest.json"
 
 def latest_pool():
     day = datetime.now()
+    while day.weekday() >= 5:
+        day -= timedelta(days=1)
     for _ in range(12):
         stamp = day.strftime("%Y%m%d")
         try:
