@@ -1,0 +1,24 @@
+(()=>{
+  const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const page=document.body.dataset.page;let latest=null,daily=null,mode='close';
+  try{mode=localStorage.getItem('roundtable-review-mode')==='live'?'live':'close'}catch{}
+  function date(value){return String(value||'').replace(/^(\d{4})(\d{2})(\d{2})$/,'$1-$2-$3')}
+  function stamp(value){const time=new Date(value);return Number.isNaN(time.getTime())?String(value||'暂无记录'):time.toLocaleString('zh-CN',{timeZone:'Asia/Shanghai'})}
+  function voiceHTML(v,i){return `<article class="card"><div class="who"><div class="avatar">${esc(v.name?.slice(0,1))}</div><div class="person"><b>${i+1}. ${esc(v.name)}</b><small>交易框架模拟</small></div></div><div class="thesis">${esc(v.view||v.thesis)}</div><div class="evidence"><b>判断依据：</b>${esc(v.reason||v.evidence)}</div><div class="invalid"><b>证伪条件：</b>${esc(v.risk||v.invalidation)}</div></article>`}
+  function debateHTML(entries){const groups=new Map();for(const item of entries||[]){const text=item.text||item.detail||'',match=text.match(/^【([^】]+)】\s*/);const topic=match?match[1]:'观点交锋';if(!groups.has(topic))groups.set(topic,[]);groups.get(topic).push({speaker:item.speaker||(item.question||'').replace(/回应$/,''),text:match?text.slice(match[0].length):text})}return [...groups].map(([topic,items])=>`<article class="debate"><h3>${esc(topic)}</h3><div class="discussion">${items.map(x=>`<p><b>${esc(x.speaker)}：</b>${esc(x.text)}</p>`).join('')}</div></article>`).join('')}
+  function setMode(next){mode=next;try{localStorage.setItem('roundtable-review-mode',mode)}catch{}renderReview()}
+  function renderReview(){if(page!=='review')return;document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));$('#checklistTitle').textContent=mode==='live'?'盘中需要观察和核验的条件':'收盘后的核验清单';$('#modeNote').textContent=mode==='live'?'当前显示最近交易日资料，并非实时行情。请在提问时说明股票代码、观察时间和盘面变化；尚无盘中数据的条件保持待确认。':'以最近完成交易日的数据复盘，先核对事实与原先预期，再记录哪些判断成立、哪些需要推翻。';
+    const watch=daily?.watch||[];$('#watchList').innerHTML=watch.length?watch.map((x,i)=>`<article class="watch-item"><b>${mode==='live'?'待核验条件':'复盘事项'} ${i+1}</b><div>${esc(x)}</div></article>`).join(''):'<p class="empty-state">核验清单正在载入。你也可以直接向圆桌提问。</p>';
+    const verified=latest?.verification||[];$('#verifyList').innerHTML=verified.length?verified.map(x=>`<article class="verify"><b>${esc(x.item)}</b><strong>${esc(x.value)}</strong><small>${esc(x.source)}</small></article>`).join(''):'<p class="empty-state">已取得的数据正在载入，不以空白代替零。</p>';
+    const missing=daily?.missing||[];$('#missingList').innerHTML=missing.length?missing.map(x=>`<p class="missing-item">${esc(x)}</p>`).join(''):'<p>具体数据缺口会随最新圆桌分析一同更新。</p>';
+  }
+  function render(){const r=daily||latest;if(!r)return;const dataDate=date(r.tradeDate||latest?.tradeDate);$('#date').textContent=dataDate.replaceAll('-','.');$('#headline').textContent={voices:'游资发言',review:'盯盘复盘模式',debate:'辩论会'}[page];$('#phase').textContent=daily?'Codex圆桌 · 最新分析':'最近交易日复盘';$('#summary').textContent=page==='voices'?(r.intro||r.summary||'11位角色逐一表达判断'):page==='review'?'先核验数据和条件，再复盘判断与结果。':'围绕能不能做、主线是谁、龙头与中军及后排取舍展开交锋。';$('#meta').textContent=`资料日期 ${dataDate} · 分析更新 ${stamp(r.generatedAt)} · 角色为方法框架模拟`;
+    if($('#stats')){const stats=r.market?[{label:'涨停池',value:r.market.zt_count+' 家'},{label:'最高连板',value:r.market.max_lianban+' 板'},{label:'两板及以上',value:r.market.lianban_ge2+' 家'}]:(latest?.stats||[]);$('#stats').innerHTML=stats.map(x=>`<div class="stat"><span>${esc(x.label)}</span><b>${esc(x.value)}</b></div>`).join('')}
+    if(page==='voices'){const voices=r.voices||[];$('#counts').textContent=voices.length+'种独立视角';$('#voiceList').innerHTML=voices.length?voices.map(voiceHTML).join(''):'<p class="empty-state">发言资料正在载入。</p>'}
+    if(page==='review'){$('#reviewStamp').textContent='核验日期 '+dataDate;renderReview()}
+    if(page==='debate'){$('#debateStamp').textContent=stamp(r.generatedAt);$('#debateList').innerHTML=debateHTML(r.debate)+(r.conclusion?`<article class="round-conclusion"><b>圆桌结论</b><p>${esc(r.conclusion)}</p><ul class="watchlist">${(r.watch||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article>`:'')}
+  }
+  window.RoundtablePage={applyDaily(result){daily=result;render()},questionContext(){if(page==='voices')return '当前页面为游资发言，请突出11位角色各自的判断、证据和证伪条件。';if(page==='debate')return '当前页面为辩论会，请突出角色之间的实质分歧、相互回应及圆桌结论。';return mode==='live'?'当前页面为盘中盯盘模式，请核验盘中观察条件。没有带时间的盘中证据时明确待确认，不能把收盘资料说成实时信号。':'当前页面为盘后复盘模式，请以最近完成交易日的资料复盘预期、实际反馈和证伪条件。'}};
+  document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));renderReview();
+  fetch('data/latest.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(r=>{latest=r;render()}).catch(()=>{if(!daily)$('#meta').textContent='历史资料暂未载入，请刷新；圆桌对话仍可尝试连接。'});
+})();

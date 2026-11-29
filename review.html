@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020">
+  <title>盯盘复盘模式 · 游资圆桌</title>
+  <link rel="stylesheet" href="app.css?v=20261129-pages1">
+  <script src="page.js?v=20261129-pages1" defer></script>
+  <script src="chat.js?v=20261129-pages1" defer></script>
+</head>
+<body data-page="review">
+  <header class="top"><a class="logo" href="./" aria-label="返回游资发言首页">圆</a><div class="brand"><b>盯盘复盘模式</b><small>游资圆桌 · 无需登录</small></div><div class="date" id="date">载入中</div></header>
+  <main>
+    <section class="hero compact"><div class="kicker" id="phase">最近交易日复盘</div><h1 id="headline">盯盘复盘模式</h1><p class="summary" id="summary">盘中核验条件，盘后复盘结果</p><div class="stats" id="stats"></div><div class="meta" id="meta">正在载入最新资料</div></section>
+    <section id="review"><div class="section-head"><h2>盯盘复盘模式</h2><span id="reviewStamp">正在载入</span></div><div class="mode-switch" role="group" aria-label="选择核验模式"><button type="button" data-mode="live" aria-pressed="false">盘中盯盘</button><button type="button" data-mode="close" aria-pressed="true">盘后复盘</button></div><p class="mode-note" id="modeNote"></p><section class="review-panel"><h3 id="checklistTitle">收盘后的核验清单</h3><div id="watchList"></div></section><section class="review-panel"><h3>已取得的数据</h3><div id="verifyList"></div></section><section class="review-panel" id="missingPanel"><h3>仍需补齐的证据</h3><div id="missingList"></div></section></section>
+    <section id="answer" class="answer hide"><div class="answer-head"><b>我的圆桌对话</b><button id="clearChat" type="button">新对话</button><div class="answer-note">角色观点为交易框架模拟。对话保存在当前浏览器，切换页面可继续追问。</div></div><div id="chatMessages"></div></section>
+  </main>
+  <div class="composer"><div class="connection" id="connection" role="status">正在连接圆桌…</div><div class="prompt"><button type="button" data-question="结合当前页面模式，列出接下来需要核验的关键条件，分别写清通过、未通过、待确认的判定方式。">核验关键条件</button><button type="button" data-question="复盘最近交易日的主要分歧和市场反馈，不要把收盘资料当成实时行情。">复盘分歧</button><button type="button" data-question="当前分析还缺哪些关键数据？哪些结论因此不能确认？">查看数据缺口</button></div><div class="input"><input id="query" aria-label="向圆桌提问" maxlength="1000" placeholder="输入问题或股票代码，支持继续追问"><button id="send" type="button">发送</button></div></div>
+  <nav class="page-nav" aria-label="页面导航"><a href="./">游资发言</a><a href="review.html" aria-current="page">盯盘复盘模式</a><a href="debate.html">辩论会</a></nav>
+</body>
+</html>
