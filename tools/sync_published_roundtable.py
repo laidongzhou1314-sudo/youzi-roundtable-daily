@@ -33,7 +33,9 @@ def main():
         'voices': [{'name': v['name'], 'role': '交易框架模拟', 'stance': '模拟',
                     'thesis': v['view'], 'evidence': v['reason'], 'invalidation': v['risk']}
                    for v in result['voices']],
-        'verification': previous.get('verification', []) if previous.get('tradeDate') == date else [],
+        'verification': ([{'item': item['label'], 'value': item['value'],
+                           'source': f"AkShare涨停池 · {date}"} for item in stats]
+                         if market else previous.get('verification', []) if previous.get('tradeDate') == date else []),
         'debate': [{'question': x['speaker'] + '回应', 'verdict': '观点交锋',
                    'detail': x['text'], 'split': '框架模拟'} for x in result['debate']],
     }
