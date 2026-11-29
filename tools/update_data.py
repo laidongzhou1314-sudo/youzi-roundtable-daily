@@ -1,15 +1,17 @@
 import json
 from datetime import datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import akshare as ak
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "latest.json"
+CN_TZ = ZoneInfo("Asia/Shanghai")
 
 
 def latest_pool():
-    day = datetime.now()
+    day = datetime.now(CN_TZ)
     while day.weekday() >= 5:
         day -= timedelta(days=1)
     for _ in range(12):
@@ -25,6 +27,7 @@ def latest_pool():
 
 
 def main():
+    now = datetime.now(CN_TZ)
     trade_date, pool = latest_pool()
     board_col = next((c for c in pool.columns if "连板" in str(c)), None)
     max_board = int(pool[board_col].max()) if board_col else 1
@@ -48,7 +51,7 @@ def main():
     report = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
     report.update({
         "tradeDate": trade_date,
-        "generatedAt": datetime.now().strftime("%Y-%m-%d %H:%M"),
+        "generatedAt": now.strftime("%Y-%m-%d %H:%M"),
         "marketPhase": phase,
         "headline": f"涨停{count}家、最高{max_board}板：先看前排承接，再决定进攻强度",
         "summary": f"最近交易日涨停池{count}家，最高连板{max_board}板，两板及以上{multi}家。11位框架人物按情绪、主线、龙头、容量和量价结构逐一发言。",
