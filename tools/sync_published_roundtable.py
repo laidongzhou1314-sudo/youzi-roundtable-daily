@@ -1,0 +1,46 @@
+"""Mirror the real Codex-generated report; never replace it with role templates."""
+import json
+from pathlib import Path
+from urllib.request import Request, urlopen
+
+ROOT = Path(__file__).resolve().parents[1]
+URL = 'https://youzi-roundtable-daily.aridchest8.chatgpt.site/api/roundtable/daily'
+
+
+def main():
+    with urlopen(Request(URL, headers={'User-Agent': 'RoundtableDailySync/1.0'}), timeout=30) as response:
+        payload = json.load(response)
+    if not payload.get('ok'):
+        raise RuntimeError('No completed Codex report; existing report preserved')
+    result = payload['result']
+    if len(result.get('voices', [])) != 11 or not result.get('tradeDate'):
+        raise RuntimeError('Incomplete report; existing report preserved')
+    stamp = result['tradeDate'].replace('-', '')
+    date = f'{stamp[:4]}-{stamp[4:6]}-{stamp[6:8]}'
+    latest_file = ROOT / 'data/latest.json'
+    previous = json.loads(latest_file.read_text('utf-8')) if latest_file.exists() else {}
+    market = result.get('market', {})
+    if market:
+        stats = [{'label': '涨停池', 'value': f"{market['zt_count']} 家"},
+                 {'label': '最高连板', 'value': f"{market['max_lianban']} 板"},
+                 {'label': '两板及以上', 'value': f"{market['lianban_ge2']} 家"}]
+    else:
+        stats = previous.get('stats', []) if previous.get('tradeDate') == date else []
+    report = {
+        'tradeDate': date, 'generatedAt': result['generatedAt'],
+        'marketPhase': 'Codex圆桌 · 已生成', 'headline': '最近交易日复盘 · 11种交易视角',
+        'summary': result['intro'], 'stats': stats,
+        'voices': [{'name': v['name'], 'role': '交易框架模拟', 'stance': '模拟',
+                    'thesis': v['view'], 'evidence': v['reason'], 'invalidation': v['risk']}
+                   for v in result['voices']],
+        'verification': previous.get('verification', []) if previous.get('tradeDate') == date else [],
+        'debate': [{'question': x['speaker'] + '回应', 'verdict': '观点交锋',
+                   'detail': x['text'], 'split': '框架模拟'} for x in result['debate']],
+    }
+    latest_file.write_text(json.dumps(report, ensure_ascii=False, indent=2), 'utf-8')
+    (ROOT / 'data/roundtable.json').write_text(json.dumps(result, ensure_ascii=False, indent=2), 'utf-8')
+    print(f'Published Codex snapshot: {date}, 11 voices')
+
+
+if __name__ == '__main__':
+    main()
