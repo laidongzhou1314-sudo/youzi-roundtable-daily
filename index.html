@@ -42,5 +42,5 @@
     function view(id){["voices","verify","debate"].forEach(x=>$("#"+x).classList.toggle("hide",x!==id));document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.view===id));window.scrollTo({top:260,behavior:"smooth"})}document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>view(b.dataset.view));
     render({...fallback,marketPhase:"等待核验数据",headline:"先看证据，再看分歧",summary:"正在载入最近交易日资料。圆桌分析与连续追问由电脑上的Codex生成。",stats:[],voices:[],verification:[],debate:[],generatedAt:"载入中"});fetch("data/latest.json?ts="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject()).then(data=>{render({...data,voices:data.voices||[],verification:data.verification||[],debate:data.debate||[]});window.dispatchEvent(new Event('report-loaded'))}).catch(()=>{$("#meta").textContent="历史资料暂时未能载入，请刷新重试"});
   </script>
-  <script src="chat.js?v=20261129-codex1" defer></script>
+  <script src="chat.js?v=20261129-codex2" defer></script>
 </body></html>

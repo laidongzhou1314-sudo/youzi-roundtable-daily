@@ -11,7 +11,7 @@
   async function json(url,options={}){const response=await fetch(url,{cache:'no-store',...options,signal:AbortSignal.timeout(20000)});let data;try{data=await response.json()}catch{throw Error('连接返回异常，请稍后重试')}if(!response.ok)throw Error(data.error||'圆桌暂时不可用');return data}
   async function connect(){
     if(location.hostname==='127.0.0.1'||location.hostname==='localhost')endpoint=location.origin;
-    else{const config=await json('data/bridge.json?t='+Date.now());const url=new URL(config.url);if(url.protocol!=='https:'||url.hostname!=='youzi-roundtable-daily.aridchest8.chatgpt.site'||url.pathname!=='/api/roundtable')throw Error('圆桌连接地址无效');endpoint=url.href.replace(/\/$/,'')}
+    else{const config=await json('data/bridge.json?t='+Date.now());const url=new URL(config.url);if(url.protocol!=='https:'||!['youzi-codex-relay.onrender.com','youzi-roundtable-daily.aridchest8.chatgpt.site'].includes(url.hostname)||url.pathname!=='/api/roundtable')throw Error('圆桌连接地址无效');endpoint=url.href.replace(/\/$/,'')}
     const health=await json(endpoint+'/health');if(!health.ok)throw Error('电脑圆桌暂时离线');$('#connection').textContent='● Codex圆桌在线 · 可连续追问';$('#connection').classList.add('online');return endpoint;
   }
   function offline(){$('#connection').textContent='电脑圆桌暂时离线 · 每日历史复盘仍可阅读';$('#connection').classList.remove('online')}

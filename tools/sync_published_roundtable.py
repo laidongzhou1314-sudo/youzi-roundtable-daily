@@ -4,7 +4,7 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
-URL = 'https://youzi-roundtable-daily.aridchest8.chatgpt.site/api/roundtable/daily'
+URL = 'https://youzi-codex-relay.onrender.com/api/roundtable/daily'
 
 
 def main():
