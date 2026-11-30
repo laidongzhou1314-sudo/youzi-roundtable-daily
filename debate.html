@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#ededed">
   <title>辩论会 · 游资圆桌</title>
-  <link rel="stylesheet" href="app.css?v=20261130-rotation1">
-  <script src="chat-view.js?v=20261130-rotation1" defer></script>
-  <script src="page.js?v=20261130-rotation1" defer></script>
-  <script src="chat.js?v=20261130-rotation1" defer></script>
+  <link rel="stylesheet" href="app.css?v=20261130-audit1">
+  <script src="chat-view.js?v=20261130-audit1" defer></script>
+  <script src="page.js?v=20261130-audit1" defer></script>
+  <script src="chat.js?v=20261130-audit1" defer></script>
 </head>
 <body data-page="debate">
   <header class="top"><a class="logo" href="./" aria-label="返回游资发言首页">圆</a><div class="brand"><b>游资圆桌群</b><small id="groupStamp">辩论会 · 时间载入中</small></div><div class="date" id="date">载入中</div></header>
@@ -17,7 +17,7 @@
     <section id="debate"><div class="section-head"><h2>辩论会</h2><span id="debateStamp">正在载入</span></div><div id="debateList"></div></section>
     <section id="answer" class="answer hide"><div class="answer-head"><b>我的圆桌对话</b><button id="clearChat" type="button">新对话</button><div class="answer-note">角色观点为交易框架模拟。对话保存在当前浏览器，切换页面可继续追问。</div></div><div id="chatMessages"></div></section>
   </main>
-  <div class="composer"><div class="connection" id="connection" role="status">正在连接圆桌…</div><div class="prompt"><button type="button" data-question="请围绕下一交易日能不能做短线展开辩论，指出彼此的证据和证伪条件。">能不能做？</button><button type="button" data-question="请围绕当前主线是谁展开辩论，区分候选与已经确认的主线。">主线之争</button><button type="button" data-question="龙头、容量中军与后排该如何取舍？请不同角色相互回应。">龙头还是中军？</button></div><div class="input"><input id="query" aria-label="向圆桌提问" maxlength="1000" placeholder="输入问题或股票代码，支持继续追问"><button id="send" type="button">发送</button></div></div>
+  <div class="composer"><div class="connection" id="connection" role="status">正在连接圆桌…</div><div class="prompt"><button type="button" data-question="自由发言：请几位适合当前盘面的角色各说一个最值得关注的变化，结合当前资料相互接话，不要全员报告。">自由聊聊</button><button type="button" data-question="请围绕下一交易日能不能做短线展开辩论，指出彼此的证据和证伪条件。">能不能做？</button><button type="button" data-question="请围绕当前主线是谁展开辩论，区分候选与已经确认的主线。">主线之争</button><button type="button" data-question="龙头、容量中军与后排该如何取舍？请不同角色相互回应。">龙头还是中军？</button></div><div class="input"><input id="query" aria-label="向圆桌提问" maxlength="1000" placeholder="直接聊天，或 @角色 点名提问"><button id="send" type="button">发送</button></div></div>
   <nav class="page-nav" aria-label="页面导航"><a href="./">游资发言</a><a href="review.html">盯盘复盘模式</a><a href="debate.html" aria-current="page">辩论会</a></nav>
 </body>
 </html>
