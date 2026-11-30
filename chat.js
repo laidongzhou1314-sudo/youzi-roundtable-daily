@@ -24,5 +24,5 @@
   redraw();connect().then(()=>{resumePending();loadDaily()}).catch(()=>{offline();loadDaily()});
   window.RoundtableConnection={refresh:loadDaily};
   window.addEventListener('online',()=>connect().then(()=>{resumePending();loadDaily()}).catch(offline));
-  setInterval(()=>{if(!document.hidden&&!working)loadDaily()},document.body.dataset.page==='review'?30000:300000);
+  setInterval(()=>{if(!document.hidden&&!working)loadDaily()},['review','voices'].includes(document.body.dataset.page)?30000:300000);
 })();

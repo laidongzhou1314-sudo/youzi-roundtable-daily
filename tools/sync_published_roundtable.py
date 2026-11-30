@@ -29,7 +29,7 @@ def main():
     report = {
         'tradeDate': date, 'generatedAt': result['generatedAt'],
         'marketPhase': 'Codex圆桌 · 已生成', 'headline': '11位游资与28位评委全员复盘',
-        'jury': result['jury'], 'extras':result['extras'], 'monitor': result.get('monitor'), 'breadth': result.get('breadth'),
+        'intraday':result.get('intraday'), 'jury': result['jury'], 'extras':result['extras'], 'monitor': result.get('monitor'), 'breadth': result.get('breadth'),
         'summary': result['intro'], 'stats': stats,
         'voices': [{'name': v['name'], 'role': '交易框架模拟', 'stance': '模拟',
                     'thesis': v['view'], 'evidence': v['reason'], 'invalidation': v['risk']}
