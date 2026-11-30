@@ -2,17 +2,18 @@
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const rich=s=>esc(s).replace(/\*\*([^*\n]+)\*\*/g,'<strong>$1</strong>').replace(/@([^\s，。；：！？、（）<>]{1,24})/g,'<span class="mention">@$1</span>').replace(/\n/g,'<br>');
  const cleanSpeech=s=>String(s??'').replace(/【\s*模拟\s*】|\[\s*模拟\s*\]/g,'').trim();
+ const stockNames=new Set(window.RoundtableStockNames||[]);let stockPattern=null;
+ function registerStocks(rows){let changed=false;for(const row of rows||[]){if(row?.name&&row?.code&&!stockNames.has(row.name)){stockNames.add(row.name);changed=true}}if(changed||!stockPattern)stockPattern=stockNames.size?new RegExp([...stockNames].sort((a,b)=>b.length-a.length).map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g'):null}
+ registerStocks([]);
+ function stockText(value){return String(value??'').split(/(\*\*[^*\n]+\*\*)/g).map(part=>/^\*\*[^*\n]+\*\*$/.test(part)?rich(part):rich(stockPattern?part.replace(stockPattern,name=>'**'+name+'**'):part)).join('')}
  function speech(value){
   let text=cleanSpeech(value);
-  // New replies carry model-selected emphasis. Older messages get a small,
-  // conservative set of exact phrases; the wording and qualifiers stay intact.
-  if(!/\*\*[^*\n]+\*\*/.test(text)){
-   const patterns=[/(?:谨慎观察|维持观察|暂缓参与|空仓观察|接力观察|撤销[^，。；！？\n]{1,12}|[^，。；！？\n]{0,8}(?:待证|待定|尚未确认|无法确认))/g,/(?:若|如果|只有|尚缺|仍缺|缺少|本轮缺)[^，。；！？\n]{2,20}/g,/(?:跌破|跌回|站稳|放量突破|缩量|量能|成交速率|换手|自由现金流|护城河)[^，。；！？\n]{0,12}/g];
-   const spans=[];for(const pattern of patterns){for(const match of text.matchAll(pattern)){let start=match.index;const end=start+match[0].length,prefix=text.slice(0,start),boundary=Math.max(...['，','。','；','！','？','\n'].map(c=>prefix.lastIndexOf(c)))+1;const neg=prefix.match(/(?:尚未|未必|并非|不能|不宜|不应|无需|不要|禁止|不会|不得|并不|尚不|暂不|不再|没有|缺乏|不|未)$/);if(start-boundary<=12&&end-boundary<=28)start=boundary;else if(neg)start-=neg[0].length;if(match[0].length<3||spans.some(s=>start<s.end&&end>s.start))continue;spans.push({start,end});if(spans.length===2)break}if(spans.length===2)break}
-   if(!spans.length){const first=text.match(/^[^，。；！？\n]{3,22}(?=[，。；！？\n]|$)/);if(first)spans.push({start:0,end:first[0].length})}
-   for(const span of spans.sort((a,b)=>b.start-a.start))text=text.slice(0,span.start)+'**'+text.slice(span.start,span.end)+'**'+text.slice(span.end);
-  }
-  return rich(text);
+  // Remove past broad emphasis and transition words. Highlight only names and
+  // concrete actions/conditions, independent of where a sentence starts.
+  text=text.replace(/\*\*([^*\n]+)\*\*/g,(_,words)=>{const lead=words.match(/^(?:较上次|相比上次|相比之前|上轮|本轮|本次|目前|当前|接下来)[，、：:\s]*/)?.[0]||'';const point=words.slice(lead.length);return lead+(point&&point.length<=18&&!/^(?:判断依据|失效条件)$/.test(point)?'**'+point+'**':point)});
+  const key=/(?:尚未|仍未|未能|并未|无法|不能|不再|不要|不宜|不应|不得|没有|未|不)?(?:再次|重新|仍|继续|已|已经|仍然)?(?:触发(?:冲板|修复|接力)?观察|撤销(?:本次|本轮)?(?:冲板|修复|接力)?观察|观察(?:已)?失效|谨慎观察|维持观察|空仓观察|放量突破|放量回封|缩量回踩|弱转强(?:继续)?待证|主线(?:尚未确认|待证)|量价加速(?:已)?消失|(?:区间放量和价格加速|放量|价格加速)(?:均已|已|均)?消失|跌破成交均价(?:\s*\d+(?:\.\d+)?元)?|跌回成交均价下方|跌破(?:关键点|支撑|前低|开盘价|修复低点)|站稳(?:均价|关键点|支撑)|跌停扩散|负溢价|正溢价|封板质量待证|总龙头(?:与弱转强)?继续待证|未封板|已封板|尚未确认主线|不能确认大单点火)/g;
+  text=text.split(/(\*\*[^*\n]+\*\*)/g).map(part=>/^\*\*[^*\n]+\*\*$/.test(part)?part:part.replace(key,word=>'**'+word+'**')).join('');
+  return stockText(text);
  }
  const tone=name=>[...String(name)].reduce((n,c)=>n+c.codePointAt(0),0)%7;
  // Crop the supplied reference in the browser; retain the original pixels.
@@ -27,5 +28,5 @@
  function user(text){return `<article class="self-message"><div class="self-main"><div class="self-name">我</div><div class="user-bubble">${rich(text)}</div></div>${avatar('我',true)}</article>`}
  function intro(text,generatedAt){return message('圆桌助手',`<p>${speech(text)}</p>`,{subtitle:dateTime(generatedAt),classes:'host-message'})}
  function summary(r){return message('圆桌主持',`<div class="message-title">圆桌结论</div><p>${speech(r.conclusion)}</p>${r.watch?.length?`<div class="message-section"><b class="section-label">接下来核验</b><ul class="watchlist">${r.watch.map(x=>`<li>${speech(x)}</li>`).join('')}</ul></div>`:''}${r.missing?.length?`<details class="missing-details"><summary>尚缺的数据（${r.missing.length}项）</summary>${r.missing.map(x=>`<p>${speech(x)}</p>`).join('')}</details>`:''}`,{subtitle:dateTime(r.generatedAt),classes:'host-message'})}
- window.ChatView={escape:esc,rich,speech,dateTime,newest,voice,debate,user,intro,summary,message};
+ window.ChatView={escape:esc,rich,speech,stockText,registerStocks,dateTime,newest,voice,debate,user,intro,summary,message};
 })();
